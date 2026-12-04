@@ -1,8 +1,8 @@
 class Slothmore < Formula
   desc "Local dashboard that starts web servers and runs scripts from folders"
   homepage "https://github.com/markusswedpal/slothmore"
-  url "https://github.com/markusswedpal/slothmore/archive/refs/tags/v0.2.6.tar.gz"
-  sha256 "76247d81221ef35cca52058873b50177dc153dab1a03c79724ceee915c34b3cd"
+  url "https://github.com/markusswedpal/slothmore/archive/refs/tags/v0.2.7.tar.gz"
+  sha256 "81f22f0839e0e564fac4eed881f7a8a8543ef69e71e41ef634bc83aa3ef3a414"
   license "MIT"
 
   # Whatever current Python Homebrew ships (3.12 to 3.15 are tested). The server uses only the standard library.
@@ -50,6 +50,10 @@ class Slothmore < Formula
 
         Menu bar icon:            slothmore menubar   (click: quick panel, right-click: menu)
         Start it at every login:  slothmore menubar --install-login
+
+        Finder right-click "Run with Slothmore":
+                                  slothmore finder --install
+        (then right-click a folder or file > Quick Actions > Run with Slothmore)
       EOS
     end
     s
@@ -65,7 +69,8 @@ class Slothmore < Formula
   end
 
   test do
-    assert_match "0.2.6", shell_output("#{bin}/slothmore --version")
+    assert_match "0.2.7", shell_output("#{bin}/slothmore --version")
     assert_match "login item", shell_output("#{bin}/slothmore menubar --status")
+    assert_match "Run with Slothmore", shell_output("#{bin}/slothmore finder --status")
   end
 end
