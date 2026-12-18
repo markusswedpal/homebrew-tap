@@ -1,8 +1,8 @@
 class Slothmore < Formula
   desc "Local dashboard that starts web servers and runs scripts from folders"
   homepage "https://github.com/markusswedpal/slothmore"
-  url "https://github.com/markusswedpal/slothmore/archive/refs/tags/v0.2.9.tar.gz"
-  sha256 "cf0c03e791b6b55c2455560b7cb05ed998d210e95d0576b9745049b9215607e3"
+  url "https://github.com/markusswedpal/slothmore/archive/refs/tags/v0.2.10.tar.gz"
+  sha256 "d8d7b0e0d2dffc0e461a8d164a136576b73c317de1b5eabc8f4d181c2b84d739"
   license "MIT"
 
   # Whatever current Python Homebrew ships (3.12 to 3.15 are tested). The server uses only the standard library.
@@ -69,7 +69,7 @@ class Slothmore < Formula
   end
 
   test do
-    assert_match "0.2.9", shell_output("#{bin}/slothmore --version")
+    assert_match "0.2.10", shell_output("#{bin}/slothmore --version")
     assert_match "login item", shell_output("#{bin}/slothmore menubar --status")
     assert_match "Run with Slothmore", shell_output("#{bin}/slothmore finder --status")
   end
